@@ -95,7 +95,7 @@ def test_status_and_assign(project, member, other_member, manager, outsider, tas
     )
     assert (
         api(other_member)
-        .patch(status_url, {"status": "review"}, format="json")
+        .patch(status_url, {"status": "in_progress"}, format="json")
         .status_code
         == 200
     )
@@ -131,9 +131,10 @@ def test_list_filters_and_ordering(project, member, other_member, manager):
     done = client.post(
         tasks_url(project), {"title": "Deploy", "priority": "critical"}, format="json"
     )
-    api(manager).patch(
-        f"/api/tasks/{done.data['id']}/status/", {"status": "done"}, format="json"
-    )
+    for step in ("in_progress", "done"):
+        api(manager).patch(
+            f"/api/tasks/{done.data['id']}/status/", {"status": step}, format="json"
+        )
 
     def titles(query: str) -> list[str]:
         response = client.get(f"{tasks_url(project)}?{query}")
@@ -193,9 +194,10 @@ def test_my_tasks(project, member, other_member, manager):
 
 @pytest.mark.django_db
 def test_board_groups_by_status(project, member, task_id):
-    api(member).patch(
-        f"/api/tasks/{task_id}/status/", {"status": "review"}, format="json"
-    )
+    for step in ("in_progress", "review"):
+        api(member).patch(
+            f"/api/tasks/{task_id}/status/", {"status": step}, format="json"
+        )
     board = api(member).get(f"/api/projects/{project.id}/board/").data
     assert set(board) == {"todo", "in_progress", "review", "done"}
     assert len(board["review"]) == 1
@@ -213,3 +215,20 @@ def test_list_query_count_is_constant(project, member, django_assert_max_num_que
     with django_assert_max_num_queries(8):
         response = api(member).get(tasks_url(project))
     assert response.data["count"] == 15
+
+
+@pytest.mark.django_db
+def test_invalid_status_transition(manager, task_id):
+    url = f"/api/tasks/{task_id}/status/"
+    assert api(manager).patch(url, {"status": "done"}, format="json").status_code == 400
+    assert api(manager).patch(url, {"status": "todo"}, format="json").status_code == 400
+    assert (
+        api(manager).patch(url, {"status": "in_progress"}, format="json").status_code
+        == 200
+    )
+    assert api(manager).patch(url, {"status": "done"}, format="json").status_code == 200
+    assert api(manager).patch(url, {"status": "todo"}, format="json").status_code == 400
+    assert (
+        api(manager).patch(url, {"status": "in_progress"}, format="json").status_code
+        == 200
+    )
