@@ -15,6 +15,8 @@ from django.db.models import (
     When,
 )
 
+from apps.activity.models import Verb
+from apps.activity.services import log_activity
 from apps.projects.models import Project, ProjectMember
 from apps.tasks.models import Attachment, Comment, Label, Priority, Status, Task
 
@@ -38,6 +40,7 @@ def visible_tasks(user: Any) -> QuerySet[Task]:
             comments_count=Count("comments", distinct=True),
             attachments_count=Count("attachments", distinct=True),
         )
+        .order_by("-created_at", "-id")
     )
 
 
@@ -87,6 +90,13 @@ def create_task(project: Project, reporter: Any, data: dict[str, Any]) -> Task:
         project=project, number=(last_number or 0) + 1, reporter=reporter, **data
     )
     task.labels.set(labels)
+    log_activity(
+        project,
+        reporter,
+        Verb.TASK_CREATED,
+        task=task,
+        notify=[task.assignee_id],
+    )
     return task
 
 
