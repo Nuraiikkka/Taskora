@@ -8,6 +8,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.core.decorators import rate_limit
 from apps.core.mixins import FilterSerializerMixin
 from apps.projects.mixins import ProjectObjectMixin
 from apps.projects.models import ROLE_LEVEL, ProjectMember, Role
@@ -52,6 +53,7 @@ class ProjectListCreateView(FilterSerializerMixin, GenericAPIView):
         page = self.paginate_queryset(queryset)
         return self.get_paginated_response(ProjectListSerializer(page, many=True).data)
 
+    @rate_limit("project_create")
     def post(self, request: Request) -> Response:
         serializer = ProjectCreateSerializer(
             data=request.data, context={"request": request}
