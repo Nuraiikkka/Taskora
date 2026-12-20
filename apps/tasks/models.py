@@ -14,6 +14,14 @@ class Status(models.TextChoices):
     DONE = "done", _("Done")
 
 
+ALLOWED_TRANSITIONS = {
+    Status.TODO: [Status.IN_PROGRESS],
+    Status.IN_PROGRESS: [Status.TODO, Status.REVIEW, Status.DONE],
+    Status.REVIEW: [Status.IN_PROGRESS, Status.DONE],
+    Status.DONE: [Status.IN_PROGRESS],
+}
+
+
 class Priority(models.TextChoices):
     LOW = "low", _("Low")
     MEDIUM = "medium", _("Medium")
