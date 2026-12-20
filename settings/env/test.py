@@ -1,3 +1,5 @@
+import tempfile
+
 from settings.base import *  # noqa: F403
 
 DEBUG = False
@@ -12,3 +14,5 @@ PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 CACHES = {
     "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
 }
+
+MEDIA_ROOT = tempfile.mkdtemp(prefix="taskora-test-media-")
