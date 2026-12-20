@@ -144,3 +144,22 @@ def test_member_added_notifies_user(project, owner, outsider):
     )
     notification = Notification.objects.get(recipient=outsider)
     assert notification.activity.verb == "member.added"
+
+
+@pytest.mark.django_db
+def test_unread_count_is_cached_and_reset(project, member, manager):
+    from django.core.cache import cache
+
+    assert api(member).get("/api/notifications/unread-count/").data == {"count": 0}
+    assert cache.get(f"user:{member.id}:unread") == 0
+
+    api(manager).post(
+        tasks_url(project), {"title": "Fix", "assignee_id": member.id}, format="json"
+    )
+    assert cache.get(f"user:{member.id}:unread") is None
+    assert api(member).get("/api/notifications/unread-count/").data == {"count": 1}
+    assert cache.get(f"user:{member.id}:unread") == 1
+
+    notification = Notification.objects.get(recipient=member)
+    api(member).post(f"/api/notifications/{notification.id}/read/", {}, format="json")
+    assert api(member).get("/api/notifications/unread-count/").data == {"count": 0}
