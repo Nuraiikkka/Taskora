@@ -2,11 +2,24 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
+from apps.activity.models import Verb
+from apps.activity.services import log_activity
+from apps.core.fields import OptionalBooleanField
+from apps.core.utils import user_brief
 from apps.projects.models import Project, ProjectMember
-from apps.tasks.models import Attachment, Comment, Label, Priority, Status, Task
+from apps.tasks.models import (
+    ALLOWED_TRANSITIONS,
+    Attachment,
+    Comment,
+    Label,
+    Priority,
+    Status,
+    Task,
+)
 from apps.tasks.services import create_task
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
@@ -18,14 +31,6 @@ TASK_ORDERING = [
     "created_at", "-created_at", "due_date", "-due_date", "priority", "-priority",
     "title", "-title",
 ]  # fmt: skip
-
-
-def user_brief(user: Any) -> dict[str, Any] | None:
-    if user is None:
-        return None
-    profile = getattr(user, "profile", None)
-    name = f"{profile.first_name} {profile.last_name}".strip() if profile else ""
-    return {"id": user.id, "email": user.email, "full_name": name}
 
 
 def check_assignee(project: Project, user_id: int | None) -> None:
@@ -70,7 +75,7 @@ class TaskFilterSerializer(serializers.Serializer):
     label = serializers.IntegerField(required=False)
     due_before = serializers.DateField(required=False)
     due_after = serializers.DateField(required=False)
-    overdue = serializers.BooleanField(required=False)
+    overdue = OptionalBooleanField(required=False)
     ordering = serializers.ChoiceField(choices=TASK_ORDERING, default="-created_at")
 
     def validate_assignee(self, value: str) -> str | int:
@@ -85,7 +90,7 @@ class MyTaskFilterSerializer(serializers.Serializer):
     status = serializers.ListField(
         child=serializers.ChoiceField(choices=Status.choices), required=False
     )
-    overdue = serializers.BooleanField(required=False)
+    overdue = OptionalBooleanField(required=False)
     ordering = serializers.ChoiceField(choices=TASK_ORDERING, default="due_date")
 
 
@@ -225,13 +230,34 @@ class TaskUpdateSerializer(serializers.Serializer):
             )
         return attrs
 
+    @transaction.atomic
     def update(self, instance: Task, validated_data: dict[str, Any]) -> Task:
         labels = validated_data.pop("labels", None)
+        changes: dict[str, list[Any]] = {}
         for field, value in validated_data.items():
-            setattr(instance, field, value)
+            before = getattr(instance, field)
+            if before != value:
+                changes[field] = [
+                    str(before) if before is not None else None,
+                    str(value) if value is not None else None,
+                ]
+                setattr(instance, field, value)
         instance.save()
         if labels is not None:
+            before_labels = sorted(label.name for label in instance.labels.all())
             instance.labels.set(labels)
+            after_labels = sorted(label.name for label in labels)
+            if before_labels != after_labels:
+                changes["labels"] = [before_labels, after_labels]
+        if changes:
+            log_activity(
+                instance.project,
+                self.context["request"].user,
+                Verb.TASK_UPDATED,
+                task=instance,
+                payload={"changes": changes},
+                notify=[instance.assignee_id, instance.reporter_id],
+            )
         return instance
 
 
@@ -240,11 +266,29 @@ class TaskStatusSerializer(serializers.Serializer):
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         check_not_archived(self.instance.project)
+        current = self.instance.status
+        if attrs["status"] not in ALLOWED_TRANSITIONS[current]:
+            raise serializers.ValidationError(
+                {
+                    "status": _("Cannot move a task from %(old)s to %(new)s.")
+                    % {"old": current, "new": attrs["status"]}
+                }
+            )
         return attrs
 
+    @transaction.atomic
     def update(self, instance: Task, validated_data: dict[str, Any]) -> Task:
+        old_status = instance.status
         instance.status = validated_data["status"]
         instance.save(update_fields=["status", "updated_at"])
+        log_activity(
+            instance.project,
+            self.context["request"].user,
+            Verb.TASK_STATUS_CHANGED,
+            task=instance,
+            payload={"from": old_status, "to": instance.status},
+            notify=[instance.assignee_id, instance.reporter_id],
+        )
         return instance
 
 
@@ -256,9 +300,20 @@ class TaskAssignSerializer(serializers.Serializer):
         check_assignee(self.instance.project, attrs["assignee_id"])
         return attrs
 
+    @transaction.atomic
     def update(self, instance: Task, validated_data: dict[str, Any]) -> Task:
+        old_id = instance.assignee_id
         instance.assignee_id = validated_data["assignee_id"]
         instance.save(update_fields=["assignee", "updated_at"])
+        if old_id != instance.assignee_id:
+            log_activity(
+                instance.project,
+                self.context["request"].user,
+                Verb.TASK_ASSIGNED,
+                task=instance,
+                payload={"from_id": old_id, "to_id": instance.assignee_id},
+                notify=[instance.assignee_id, old_id, instance.reporter_id],
+            )
         return instance
 
 
@@ -287,6 +342,20 @@ class CommentCreateSerializer(serializers.ModelSerializer):
         if not value.strip():
             raise serializers.ValidationError(_("Comment cannot be blank."))
         return value
+
+    @transaction.atomic
+    def create(self, validated_data: dict[str, Any]) -> Comment:
+        task: Task = self.context["task"]
+        author = self.context["request"].user
+        comment = Comment.objects.create(task=task, author=author, **validated_data)
+        log_activity(
+            task.project,
+            author,
+            Verb.COMMENT_ADDED,
+            task=task,
+            notify=[task.assignee_id, task.reporter_id],
+        )
+        return comment
 
     def to_representation(self, instance: Comment) -> dict[str, Any]:
         return CommentListSerializer(instance).data

@@ -1,9 +1,13 @@
 import re
 from typing import Any
 
+from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
+from apps.activity.models import Verb
+from apps.activity.services import log_activity
+from apps.core.fields import OptionalBooleanField
 from apps.projects.models import Project, ProjectMember, Role
 from apps.projects.permissions import get_role
 from apps.projects.services import create_project
@@ -23,7 +27,7 @@ def full_name(user: User) -> str:
 class ProjectFilterSerializer(serializers.Serializer):
     search = serializers.CharField(required=False, allow_blank=True)
     role = serializers.ChoiceField(choices=Role.choices, required=False)
-    is_archived = serializers.BooleanField(required=False)
+    is_archived = OptionalBooleanField(required=False)
     ordering = serializers.ChoiceField(
         choices=["created_at", "-created_at", "name", "-name"],
         default="-created_at",
@@ -166,12 +170,22 @@ class MemberAddSerializer(serializers.Serializer):
         attrs["user"] = user
         return attrs
 
+    @transaction.atomic
     def create(self, validated_data: dict[str, Any]) -> ProjectMember:
-        return ProjectMember.objects.create(
-            project=self.context["project"],
+        project: Project = self.context["project"]
+        member = ProjectMember.objects.create(
+            project=project,
             user=validated_data["user"],
             role=validated_data["role"],
         )
+        log_activity(
+            project,
+            self.context["request"].user,
+            Verb.MEMBER_ADDED,
+            payload={"member_email": member.user.email, "role": member.role},
+            notify=[member.user_id],
+        )
+        return member
 
 
 class MemberRoleSerializer(serializers.Serializer):

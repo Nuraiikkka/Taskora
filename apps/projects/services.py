@@ -16,6 +16,7 @@ def visible_projects(user: Any) -> QuerySet[Project]:
             my_role=Subquery(membership.values("role")[:1]),
             members_count=Count("members"),
         )
+        .order_by("-created_at", "-id")
     )
 
 

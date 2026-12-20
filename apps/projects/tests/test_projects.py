@@ -201,3 +201,11 @@ def test_members_list_filter(member, project):
     response = api(member).get(f"/api/projects/{project}/members/?role=manager")
     assert response.status_code == 200
     assert len(response.data) == 1
+
+
+@pytest.mark.django_db
+def test_archived_projects_listed_without_filter(owner, project):
+    api(owner).patch(f"/api/projects/{project}/", {"is_archived": True}, format="json")
+    assert api(owner).get("/api/projects/").data["count"] == 1
+    assert api(owner).get("/api/projects/?is_archived=false").data["count"] == 0
+    assert api(owner).get("/api/projects/?is_archived=true").data["count"] == 1
