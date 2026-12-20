@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.db.models import Count
 from rest_framework import status
 from rest_framework.generics import GenericAPIView
@@ -6,6 +7,8 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.activity.models import Verb
+from apps.activity.services import log_activity
 from apps.core.mixins import FilterSerializerMixin
 from apps.projects.mixins import ProjectObjectMixin
 from apps.projects.permissions import IsProjectManager, IsProjectMember
@@ -115,14 +118,25 @@ class TaskDetailView(ScopedObjectMixin, APIView):
 
     def patch(self, request: Request, pk: int) -> Response:
         task = self.get_scoped_object(visible_tasks(request.user), pk=pk)
-        serializer = TaskUpdateSerializer(task, data=request.data, partial=True)
+        serializer = TaskUpdateSerializer(
+            task, data=request.data, partial=True, context={"request": request}
+        )
         serializer.is_valid(raise_exception=True)
         serializer.save()
         task = visible_tasks(request.user).get(pk=pk)
         return Response(TaskDetailSerializer(task).data)
 
     def delete(self, request: Request, pk: int) -> Response:
-        self.get_scoped_object(visible_tasks(request.user), pk=pk).delete()
+        task = self.get_scoped_object(visible_tasks(request.user), pk=pk)
+        with transaction.atomic():
+            log_activity(
+                task.project,
+                request.user,
+                Verb.TASK_DELETED,
+                payload={"task_ref": task.ref, "task_title": task.title},
+                notify=[task.assignee_id, task.reporter_id],
+            )
+            task.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -131,7 +145,9 @@ class TaskStatusView(ScopedObjectMixin, APIView):
 
     def patch(self, request: Request, pk: int) -> Response:
         task = self.get_scoped_object(visible_tasks(request.user), pk=pk)
-        serializer = TaskStatusSerializer(task, data=request.data)
+        serializer = TaskStatusSerializer(
+            task, data=request.data, context={"request": request}
+        )
         serializer.is_valid(raise_exception=True)
         serializer.save()
         task = visible_tasks(request.user).get(pk=pk)
@@ -143,7 +159,9 @@ class TaskAssignView(ScopedObjectMixin, APIView):
 
     def patch(self, request: Request, pk: int) -> Response:
         task = self.get_scoped_object(visible_tasks(request.user), pk=pk)
-        serializer = TaskAssignSerializer(task, data=request.data)
+        serializer = TaskAssignSerializer(
+            task, data=request.data, context={"request": request}
+        )
         serializer.is_valid(raise_exception=True)
         serializer.save()
         task = visible_tasks(request.user).get(pk=pk)
@@ -163,9 +181,11 @@ class TaskCommentsView(ScopedObjectMixin, GenericAPIView):
 
     def post(self, request: Request, pk: int) -> Response:
         task = self.get_scoped_object(visible_tasks(request.user), pk=pk)
-        serializer = CommentCreateSerializer(data=request.data)
+        serializer = CommentCreateSerializer(
+            data=request.data, context={"request": request, "task": task}
+        )
         serializer.is_valid(raise_exception=True)
-        serializer.save(task=task, author=request.user)
+        serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
