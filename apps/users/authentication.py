@@ -1,8 +1,10 @@
+from django.utils import translation
+from rest_framework.request import Request
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework_simplejwt.exceptions import InvalidToken
 from rest_framework_simplejwt.tokens import Token
 
-from apps.users.cache import is_token_blacklisted
+from apps.users.cache import get_user_language, is_token_blacklisted
 
 
 class RedisJWTAuthentication(JWTAuthentication):
@@ -13,3 +15,9 @@ class RedisJWTAuthentication(JWTAuthentication):
         if is_token_blacklisted(token["jti"]):
             raise InvalidToken("Token is blacklisted")
         return token
+
+    def authenticate(self, request: Request):
+        result = super().authenticate(request)
+        if result is not None:
+            translation.activate(get_user_language(result[0]))
+        return result
