@@ -4,3 +4,6 @@ from django.apps import AppConfig
 class SprintsConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
     name = "apps.sprints"
+
+    def ready(self) -> None:
+        from apps.sprints import signals  # noqa: F401

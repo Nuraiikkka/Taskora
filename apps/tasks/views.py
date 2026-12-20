@@ -9,9 +9,11 @@ from rest_framework.views import APIView
 
 from apps.activity.models import Verb
 from apps.activity.services import log_activity
+from apps.core.decorators import rate_limit
 from apps.core.mixins import FilterSerializerMixin
 from apps.projects.mixins import ProjectObjectMixin
 from apps.projects.permissions import IsProjectManager, IsProjectMember
+from apps.tasks.cache import get_board, set_board
 from apps.tasks.mixins import ScopedObjectMixin
 from apps.tasks.models import Label, Status
 from apps.tasks.permissions import (
@@ -68,6 +70,7 @@ class ProjectTaskListCreateView(
         page = self.paginate_queryset(queryset)
         return self.get_paginated_response(TaskListSerializer(page, many=True).data)
 
+    @rate_limit("task_create")
     def post(self, request: Request, project_id: int) -> Response:
         project = self.get_project(project_id)
         serializer = TaskCreateSerializer(
@@ -98,10 +101,13 @@ class ProjectBoardView(ProjectObjectMixin, APIView):
 
     def get(self, request: Request, project_id: int) -> Response:
         project = self.get_project(project_id)
-        tasks = visible_tasks(request.user).filter(project=project).order_by("-id")
-        board: dict[str, list] = {value: [] for value in Status.values}
-        for task in tasks:
-            board[task.status].append(BoardTaskSerializer(task).data)
+        board = get_board(project.pk)
+        if board is None:
+            tasks = visible_tasks(request.user).filter(project=project).order_by("-id")
+            board = {value: [] for value in Status.values}
+            for task in tasks:
+                board[task.status].append(BoardTaskSerializer(task).data)
+            set_board(project.pk, board)
         return Response(board)
 
 
@@ -179,6 +185,7 @@ class TaskCommentsView(ScopedObjectMixin, GenericAPIView):
         page = self.paginate_queryset(visible_comments(request.user).filter(task=task))
         return self.get_paginated_response(CommentListSerializer(page, many=True).data)
 
+    @rate_limit("comment_create")
     def post(self, request: Request, pk: int) -> Response:
         task = self.get_scoped_object(visible_tasks(request.user), pk=pk)
         serializer = CommentCreateSerializer(
@@ -216,6 +223,7 @@ class TaskAttachmentsView(ScopedObjectMixin, APIView):
         attachments = visible_attachments(request.user).filter(task=task)
         return Response(AttachmentListSerializer(attachments, many=True).data)
 
+    @rate_limit("upload")
     def post(self, request: Request, pk: int) -> Response:
         task = self.get_scoped_object(visible_tasks(request.user), pk=pk)
         serializer = AttachmentUploadSerializer(

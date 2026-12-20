@@ -162,3 +162,37 @@ def test_change_password(client):
     )
     assert response.status_code == 204
     assert User.objects.get(email="a@example.com").check_password(new_password)
+
+
+def login_with_language(client: APIClient, language: str) -> User:
+    user = User.objects.create_user(
+        email="lang@example.com",
+        password=PASSWORD,
+        is_email_verified=True,
+        language=language,
+    )
+    tokens = client.post(
+        "/api/users/login/",
+        {"email": "lang@example.com", "password": PASSWORD},
+        format="json",
+    ).data
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {tokens['access']}")
+    return user
+
+
+@pytest.mark.django_db
+def test_user_language_is_cached_and_applied(client):
+    user = login_with_language(client, "ru")
+    response = client.get("/api/users/me/")
+    assert response["Content-Language"] == "ru"
+    assert cache.get(f"user:language:{user.id}") == "ru"
+
+
+@pytest.mark.django_db
+def test_language_change_resets_cache(client):
+    user = login_with_language(client, "ru")
+    client.get("/api/users/me/")
+    client.patch("/api/users/me/update/", {"language": "kk"}, format="json")
+    assert cache.get(f"user:language:{user.id}") is None
+    assert client.get("/api/users/me/")["Content-Language"] == "kk"
+    assert cache.get(f"user:language:{user.id}") == "kk"

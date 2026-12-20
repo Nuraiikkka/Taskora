@@ -176,7 +176,7 @@ class MeUpdateSerializer(serializers.Serializer):
         if "language" in validated_data:
             instance.language = validated_data.pop("language")
             instance.save(update_fields=["language", "updated_at"])
-        profile = instance.profile
+        profile, _created = Profile.objects.get_or_create(user=instance)
         for field, value in validated_data.items():
             setattr(profile, field, value)
         profile.save()

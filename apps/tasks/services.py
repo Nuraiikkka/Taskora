@@ -17,6 +17,7 @@ from django.db.models import (
 
 from apps.activity.models import Verb
 from apps.activity.services import log_activity
+from apps.core.locks import redis_lock
 from apps.projects.models import Project, ProjectMember
 from apps.tasks.models import Attachment, Comment, Label, Priority, Status, Task
 
@@ -81,8 +82,14 @@ def apply_task_filters(
     return queryset.order_by(ordering, "-id")
 
 
-@transaction.atomic
 def create_task(project: Project, reporter: Any, data: dict[str, Any]) -> Task:
+    """Numbers are allocated under a Redis lock so two requests never share one."""
+    with redis_lock(f"project:{project.pk}:tasks"):
+        return _create_task(project, reporter, data)
+
+
+@transaction.atomic
+def _create_task(project: Project, reporter: Any, data: dict[str, Any]) -> Task:
     Project.objects.select_for_update().get(pk=project.pk)
     last_number = Task.objects.filter(project=project).aggregate(m=Max("number"))["m"]
     labels = data.pop("labels", [])

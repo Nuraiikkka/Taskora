@@ -1,16 +1,21 @@
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext_lazy as _
 from rest_framework import status
+from rest_framework.exceptions import NotFound
 from rest_framework.generics import GenericAPIView
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.core.decorators import rate_limit
 from apps.core.mixins import FilterSerializerMixin
 from apps.projects.mixins import ProjectObjectMixin
 from apps.projects.permissions import IsProjectManager, IsProjectMember
-from apps.sprints.models import SprintTask
+from apps.sprints.cache import get_active_sprint, set_active_sprint
+from apps.sprints.models import SprintStatus, SprintTask
 from apps.sprints.permissions import IsSprintManager, IsSprintMember
 from apps.sprints.serializers import (
+    ActiveSprintSerializer,
     SprintAddTasksSerializer,
     SprintCloseSerializer,
     SprintCreateSerializer,
@@ -52,6 +57,25 @@ class ProjectSprintListCreateView(
         )
 
 
+class ActiveSprintView(ProjectObjectMixin, APIView):
+    permission_by_method = {"GET": IsProjectMember}
+
+    def get(self, request: Request, project_id: int) -> Response:
+        project = self.get_project(project_id)
+        data = get_active_sprint(project.pk)
+        if data is None:
+            sprint = (
+                visible_sprints(request.user)
+                .filter(project=project, status=SprintStatus.ACTIVE)
+                .first()
+            )
+            data = ActiveSprintSerializer(sprint).data if sprint else {}
+            set_active_sprint(project.pk, data)
+        if not data:
+            raise NotFound(_("There is no active sprint."))
+        return Response(data)
+
+
 class SprintDetailView(ScopedObjectMixin, APIView):
     permission_by_method = {
         "GET": IsSprintMember,
@@ -86,6 +110,7 @@ class SprintTasksView(ScopedObjectMixin, APIView):
         )
         return Response(SprintTaskListSerializer(entries, many=True).data)
 
+    @rate_limit("sprint_action")
     def post(self, request: Request, pk: int) -> Response:
         sprint = self.get_scoped_object(visible_sprints(request.user), pk=pk)
         serializer = SprintAddTasksSerializer(
@@ -111,6 +136,7 @@ class SprintTaskDetailView(ScopedObjectMixin, APIView):
 class SprintStartView(ScopedObjectMixin, APIView):
     permission_by_method = {"POST": IsSprintManager}
 
+    @rate_limit("sprint_action")
     def post(self, request: Request, pk: int) -> Response:
         sprint = self.get_scoped_object(visible_sprints(request.user), pk=pk)
         serializer = SprintStartSerializer(
@@ -124,6 +150,7 @@ class SprintStartView(ScopedObjectMixin, APIView):
 class SprintCloseView(ScopedObjectMixin, APIView):
     permission_by_method = {"POST": IsSprintManager}
 
+    @rate_limit("sprint_action")
     def post(self, request: Request, pk: int) -> Response:
         sprint = self.get_scoped_object(visible_sprints(request.user), pk=pk)
         serializer = SprintCloseSerializer(

@@ -1,5 +1,6 @@
 import secrets
 from hmac import compare_digest
+from typing import Any
 
 from django.conf import settings
 from django.core.cache import cache
@@ -59,3 +60,20 @@ def blacklist_token(jti: str, ttl_seconds: int) -> None:
 
 def is_token_blacklisted(jti: str) -> bool:
     return cache.get(_blacklist_key(jti)) is not None
+
+
+def _language_key(user_id: int) -> str:
+    return f"user:language:{user_id}"
+
+
+def get_user_language(user: Any) -> str:
+    key = _language_key(user.pk)
+    language = cache.get(key)
+    if language is None:
+        language = user.language
+        cache.set(key, language, settings.LANGUAGE_CACHE_SECONDS)
+    return language
+
+
+def forget_user_language(user_id: int) -> None:
+    cache.delete(_language_key(user_id))

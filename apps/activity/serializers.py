@@ -3,6 +3,7 @@ from typing import Any
 from django.utils import timezone
 from rest_framework import serializers
 
+from apps.activity.cache import forget_unread
 from apps.activity.models import ActivityLog, Notification, Verb
 from apps.activity.services import render_message
 from apps.core.fields import OptionalBooleanField
@@ -82,6 +83,7 @@ class NotificationReadSerializer(serializers.Serializer):
             instance.is_read = True
             instance.read_at = timezone.now()
             instance.save(update_fields=["is_read", "read_at", "updated_at"])
+            forget_unread([instance.recipient_id])
         return instance
 
     def to_representation(self, instance: Notification) -> dict[str, Any]:
@@ -98,6 +100,7 @@ class MarkAllReadSerializer(serializers.Serializer):
         self.updated = Notification.objects.filter(
             recipient=self.context["request"].user, is_read=False
         ).update(is_read=True, read_at=now, updated_at=now)
+        forget_unread([self.context["request"].user.id])
         return self.updated
 
     def to_representation(self, instance: Any) -> dict[str, Any]:

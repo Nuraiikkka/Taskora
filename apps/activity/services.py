@@ -3,6 +3,7 @@ from typing import Any
 
 from django.utils.translation import gettext as _
 
+from apps.activity.cache import forget_unread
 from apps.activity.models import ActivityLog, Notification, Verb
 from apps.core.utils import user_full_name
 
@@ -34,6 +35,7 @@ def log_activity(
     Notification.objects.bulk_create(
         [Notification(recipient_id=pk, activity=activity) for pk in recipient_ids]
     )
+    forget_unread(recipient_ids)
     return activity
 
 

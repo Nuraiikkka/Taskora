@@ -4,6 +4,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.activity.cache import forget_unread, get_unread_count
 from apps.activity.models import ActivityLog, Notification
 from apps.activity.permissions import IsNotificationRecipient
 from apps.activity.serializers import (
@@ -85,9 +86,7 @@ class UnreadCountView(APIView):
     permission_classes = [IsEmailVerified]
 
     def get(self, request: Request) -> Response:
-        count = Notification.objects.filter(
-            recipient=request.user, is_read=False
-        ).count()
+        count = get_unread_count(request.user.id)
         return Response(UnreadCountSerializer({"count": count}).data)
 
 
@@ -116,5 +115,7 @@ class NotificationDetailView(ScopedObjectMixin, APIView):
     permission_by_method = {"DELETE": IsNotificationRecipient}
 
     def delete(self, request: Request, pk: int) -> Response:
-        self.get_scoped_object(user_notifications(request), pk=pk).delete()
+        notification = self.get_scoped_object(user_notifications(request), pk=pk)
+        notification.delete()
+        forget_unread([request.user.id])
         return Response(status=status.HTTP_204_NO_CONTENT)

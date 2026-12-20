@@ -1,3 +1,5 @@
+from typing import Any
+
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
@@ -5,7 +7,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenViewBase
 
-from apps.core.decorators import require_verified_email
+from apps.core.decorators import (
+    ip_and_email_identity,
+    rate_limit,
+    require_verified_email,
+)
 from apps.users.permissions import IsEmailVerified
 from apps.users.serializers import (
     ChangePasswordSerializer,
@@ -24,6 +30,7 @@ class RegisterView(APIView):
     permission_classes = [AllowAny]
     authentication_classes: list = []
 
+    @rate_limit("register")
     def post(self, request: Request) -> Response:
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -35,6 +42,7 @@ class VerifyEmailView(APIView):
     permission_classes = [AllowAny]
     authentication_classes: list = []
 
+    @rate_limit("verify_email", identity=ip_and_email_identity)
     def post(self, request: Request) -> Response:
         serializer = VerifyEmailSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -46,6 +54,7 @@ class ResendOtpView(APIView):
     permission_classes = [AllowAny]
     authentication_classes: list = []
 
+    @rate_limit("resend_otp", identity=ip_and_email_identity)
     def post(self, request: Request) -> Response:
         serializer = ResendOtpSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -57,6 +66,10 @@ class LoginView(TokenViewBase):
     permission_classes = [AllowAny]
     authentication_classes: list = []
     serializer_class = LoginSerializer
+
+    @rate_limit("login", identity=ip_and_email_identity)
+    def post(self, request: Request, *args: Any, **kwargs: Any) -> Response:
+        return super().post(request, *args, **kwargs)
 
 
 class RefreshView(APIView):
