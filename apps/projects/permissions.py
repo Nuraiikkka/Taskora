@@ -4,18 +4,15 @@ from django.utils.translation import gettext_lazy as _
 from rest_framework.permissions import BasePermission
 from rest_framework.request import Request
 
-from apps.projects.models import ROLE_LEVEL, Project, ProjectMember, Role
+from apps.projects.cache import get_cached_role
+from apps.projects.models import ROLE_LEVEL, Project, Role
 
 
 def get_role(user: Any, project: Project) -> str | None:
-    """Return the user's role in the project (uses the my_role annotation)."""
+    """Return the user's role in the project (annotation first, then Redis)."""
     if hasattr(project, "my_role"):
         return project.my_role
-    return (
-        ProjectMember.objects.filter(project=project, user=user)
-        .values_list("role", flat=True)
-        .first()
-    )
+    return get_cached_role(project.pk, user.pk)
 
 
 def has_min_role(user: Any, project: Project, min_role: str) -> bool:
