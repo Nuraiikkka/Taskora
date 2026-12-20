@@ -8,6 +8,7 @@ from rest_framework.exceptions import ValidationError
 
 from apps.activity.models import Verb
 from apps.activity.services import log_activity
+from apps.core.locks import redis_lock
 from apps.projects.models import ProjectMember
 from apps.sprints.models import OPEN_STATUSES, Sprint, SprintStatus, SprintTask
 from apps.tasks.models import Status, Task
@@ -97,9 +98,22 @@ def remove_task(sprint: Sprint, entry: SprintTask, actor: Any) -> None:
     )
 
 
-@transaction.atomic
 def start_sprint(sprint: Sprint, actor: Any) -> Sprint:
+    with redis_lock(f"project:{sprint.project_id}:sprints"):
+        return _start_sprint(sprint, actor)
+
+
+@transaction.atomic
+def _start_sprint(sprint: Sprint, actor: Any) -> Sprint:
     sprint = Sprint.objects.select_for_update().get(pk=sprint.pk)
+    if sprint.status != SprintStatus.PLANNED:
+        raise ValidationError(_("Only a planned sprint can be started."))
+    if (
+        Sprint.objects.filter(project_id=sprint.project_id, status=SprintStatus.ACTIVE)
+        .exclude(pk=sprint.pk)
+        .exists()
+    ):
+        raise ValidationError(_("The project already has an active sprint."))
     sprint.status = SprintStatus.ACTIVE
     sprint.started_at = timezone.now()
     sprint.save(update_fields=["status", "started_at", "updated_at"])
@@ -113,10 +127,17 @@ def start_sprint(sprint: Sprint, actor: Any) -> Sprint:
     return sprint
 
 
-@transaction.atomic
 def close_sprint(sprint: Sprint, actor: Any, move_to: Sprint | None = None) -> Sprint:
+    with redis_lock(f"project:{sprint.project_id}:sprints"):
+        return _close_sprint(sprint, actor, move_to)
+
+
+@transaction.atomic
+def _close_sprint(sprint: Sprint, actor: Any, move_to: Sprint | None) -> Sprint:
     """Close the sprint in one transaction: snapshot results, carry over leftovers."""
     sprint = Sprint.objects.select_for_update().get(pk=sprint.pk)
+    if sprint.status != SprintStatus.ACTIVE:
+        raise ValidationError(_("Only an active sprint can be closed."))
     entries = list(SprintTask.objects.filter(sprint=sprint).select_related("task"))
     unfinished = []
     for entry in entries:
