@@ -128,3 +128,27 @@ SIMPLE_JWT = {
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
+
+# scope: (max requests, window in seconds)
+RATE_LIMITS = {
+    "register": (5, 3600),
+    "login": (10, 300),
+    "verify_email": (10, 600),
+    "resend_otp": (3, 600),
+    "project_create": (20, 3600),
+    "task_create": (60, 60),
+    "comment_create": (60, 60),
+    "upload": (20, 60),
+    "sprint_action": (30, 60),
+}
+
+ROLE_CACHE_SECONDS = 300
+BOARD_CACHE_SECONDS = 60
+ACTIVE_SPRINT_CACHE_SECONDS = 60
+UNREAD_CACHE_SECONDS = 300
+LANGUAGE_CACHE_SECONDS = 86400
+
+LOCK_TIMEOUT_SECONDS = 15
+LOCK_WAIT_SECONDS = 5.0
