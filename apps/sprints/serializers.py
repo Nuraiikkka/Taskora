@@ -1,5 +1,6 @@
 from typing import Any
 
+from django.db.models import Count
 from django.utils.translation import gettext_lazy as _
 from rest_framework import serializers
 
@@ -11,7 +12,7 @@ from apps.sprints.services import (
     start_sprint,
     tasks_in_open_sprints,
 )
-from apps.tasks.models import Task
+from apps.tasks.models import Status, Task
 
 
 def _name_taken(project: Any, name: str, exclude_pk: int | None = None) -> bool:
@@ -63,6 +64,25 @@ class SprintDetailSerializer(serializers.ModelSerializer):
         if not obj.tasks_count:
             return 0
         return round(obj.done_count * 100 / obj.tasks_count)
+
+
+class ActiveSprintSerializer(SprintDetailSerializer):
+    by_status = serializers.SerializerMethodField()
+
+    class Meta(SprintDetailSerializer.Meta):
+        fields = [*SprintDetailSerializer.Meta.fields, "by_status"]
+        read_only_fields = fields
+
+    def get_by_status(self, obj: Sprint) -> dict[str, int]:
+        counts = dict.fromkeys(Status.values, 0)
+        rows = (
+            SprintTask.objects.filter(sprint=obj)
+            .values("task__status")
+            .annotate(total=Count("id"))
+        )
+        for row in rows:
+            counts[row["task__status"]] = row["total"]
+        return counts
 
 
 class SprintCreateSerializer(serializers.Serializer):

@@ -10,6 +10,11 @@ urlpatterns = [
         views.ProjectSprintListCreateView.as_view(),
         name="project-sprints",
     ),
+    path(
+        "projects/<int:project_id>/sprints/active/",
+        views.ActiveSprintView.as_view(),
+        name="active",
+    ),
     path("sprints/<int:pk>/", views.SprintDetailView.as_view(), name="detail"),
     path("sprints/<int:pk>/tasks/", views.SprintTasksView.as_view(), name="tasks"),
     path(
