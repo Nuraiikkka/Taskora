@@ -1,0 +1,77 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Welcome to Taskora"
+msgstr "Taskora-ға қош келдіңіз"
+
+msgid "Your email is confirmed. You can now create projects and tasks."
+msgstr "Поштаңыз расталды. Енді жобалар мен тапсырмалар құра аласыз."
+
+msgid "email"
+msgstr "электрондық пошта"
+
+msgid "user"
+msgstr "пайдаланушы"
+
+msgid "users"
+msgstr "пайдаланушылар"
+
+msgid "first name"
+msgstr "аты"
+
+msgid "last name"
+msgstr "тегі"
+
+msgid "bio"
+msgstr "өзі туралы"
+
+msgid "profile"
+msgstr "профиль"
+
+msgid "profiles"
+msgstr "профильдер"
+
+msgid "Email is not verified."
+msgstr "Пошта расталмаған."
+
+msgid "User with this email already exists."
+msgstr "Мұндай поштасы бар пайдаланушы бұрыннан бар."
+
+msgid "Passwords do not match."
+msgstr "Құпиясөздер сәйкес емес."
+
+msgid "Invalid or expired code."
+msgstr "Код қате немесе мерзімі өтіп кеткен."
+
+msgid "Please wait before requesting a new code."
+msgstr "Жаңа код сұрамас бұрын күте тұрыңыз."
+
+msgid "Token is blacklisted."
+msgstr "Токен жойылды."
+
+msgid "Old password is incorrect."
+msgstr "Ескі құпиясөз қате."
+
+msgid "Your Taskora confirmation code"
+msgstr "Taskora растау кодыңыз"
+
+#, python-format
+msgid "Your confirmation code is %(code)s. It expires in %(minutes)d minutes."
+msgstr "Растау кодыңыз: %(code)s. Ол %(minutes)d минут жарамды."
