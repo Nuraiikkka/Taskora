@@ -20,7 +20,17 @@ class UserAdmin(BaseUserAdmin):
     readonly_fields = ("created_at", "updated_at", "last_login")
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        ("Status", {"fields": ("is_active", "is_email_verified", "language")}),
+        (
+            "Status",
+            {
+                "fields": (
+                    "is_active",
+                    "is_email_verified",
+                    "language",
+                    "email_notifications",
+                )
+            },
+        ),
         (
             "Permissions",
             {"fields": ("is_staff", "is_superuser", "groups", "user_permissions")},
