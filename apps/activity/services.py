@@ -5,7 +5,7 @@ from django.utils.translation import gettext as _
 
 from apps.activity.cache import forget_unread
 from apps.activity.models import ActivityLog, Notification, Verb
-from apps.core.utils import user_full_name
+from apps.core.utils import enqueue_after_commit, user_full_name
 
 
 def log_activity(
@@ -36,6 +36,10 @@ def log_activity(
         [Notification(recipient_id=pk, activity=activity) for pk in recipient_ids]
     )
     forget_unread(recipient_ids)
+    if recipient_ids:
+        from apps.activity.tasks import deliver_notification_emails
+
+        enqueue_after_commit(deliver_notification_emails, activity.id)
     return activity
 
 
@@ -64,5 +68,8 @@ def render_message(activity: ActivityLog) -> str:
             "%(actor)s removed %(task)s from sprint %(sprint)s"
         ),
         Verb.MEMBER_ADDED: _("%(actor)s added %(member)s to the project"),
+        Verb.TASK_DUE_SOON: _("%(task)s is due tomorrow"),
+        Verb.TASK_OVERDUE: _("%(task)s is overdue"),
+        Verb.SPRINT_ENDING: _("Sprint %(sprint)s ends tomorrow"),
     }
     return templates[activity.verb] % values
