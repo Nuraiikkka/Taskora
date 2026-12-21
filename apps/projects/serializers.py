@@ -8,9 +8,11 @@ from rest_framework import serializers
 from apps.activity.models import Verb
 from apps.activity.services import log_activity
 from apps.core.fields import OptionalBooleanField
+from apps.core.utils import enqueue_after_commit
 from apps.projects.models import Project, ProjectMember, Role
 from apps.projects.permissions import get_role
 from apps.projects.services import create_project
+from apps.projects.tasks import send_project_export
 from apps.users.models import User
 
 KEY_PATTERN = re.compile(r"^[A-Z0-9]{2,10}$")
@@ -226,3 +228,15 @@ class TransferOwnershipSerializer(serializers.Serializer):
             )
         attrs["member"] = member
         return attrs
+
+
+class ProjectExportSerializer(serializers.Serializer):
+    def save(self, **kwargs: Any) -> None:
+        user = self.context["request"].user
+        enqueue_after_commit(send_project_export, self.context["project"].pk, user.pk)
+
+    def to_representation(self, instance: Any) -> dict[str, Any]:
+        return {
+            "detail": _("The export will be sent to your email."),
+            "email": self.context["request"].user.email,
+        }

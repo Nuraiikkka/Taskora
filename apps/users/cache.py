@@ -30,6 +30,10 @@ def create_otp(user_id: int) -> str:
     return code
 
 
+def peek_otp(user_id: int) -> str | None:
+    return cache.get(_otp_key(user_id))
+
+
 def can_resend_otp(user_id: int) -> bool:
     return cache.get(_cooldown_key(user_id)) is None
 

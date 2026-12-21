@@ -9,8 +9,10 @@ from rest_framework.exceptions import ValidationError
 from apps.activity.models import Verb
 from apps.activity.services import log_activity
 from apps.core.locks import redis_lock
+from apps.core.utils import enqueue_after_commit
 from apps.projects.models import ProjectMember
 from apps.sprints.models import OPEN_STATUSES, Sprint, SprintStatus, SprintTask
+from apps.sprints.tasks import send_sprint_report
 from apps.tasks.models import Status, Task
 
 
@@ -168,4 +170,5 @@ def _close_sprint(sprint: Sprint, actor: Any, move_to: Sprint | None) -> Sprint:
         },
         notify=_sprint_assignees(sprint),
     )
+    enqueue_after_commit(send_sprint_report, sprint.pk)
     return sprint

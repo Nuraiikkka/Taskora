@@ -12,6 +12,7 @@ class User(AbstractBaseModel, AbstractBaseUser, PermissionsMixin):
     is_staff = models.BooleanField(default=False)
     is_email_verified = models.BooleanField(default=False)
     language = models.CharField(max_length=2, default="en")
+    email_notifications = models.BooleanField(default=True)
 
     objects = UserManager()
 

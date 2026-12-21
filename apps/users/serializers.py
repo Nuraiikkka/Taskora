@@ -16,7 +16,7 @@ from apps.users.cache import (
     create_otp,
     is_token_blacklisted,
 )
-from apps.users.emails import send_otp_email
+from apps.users.emails import queue_otp_email, queue_welcome_email
 from apps.users.models import Profile, User
 
 LANGUAGES = ["en", "ru", "kk"]
@@ -59,7 +59,8 @@ class RegisterSerializer(serializers.Serializer):
             first_name=validated_data.get("first_name", ""),
             last_name=validated_data.get("last_name", ""),
         )
-        send_otp_email(user, create_otp(user.id))
+        create_otp(user.id)
+        queue_otp_email(user)
         return user
 
     def to_representation(self, instance: User) -> dict[str, Any]:
@@ -84,6 +85,7 @@ class VerifyEmailSerializer(serializers.Serializer):
         user = self.validated_data["user"]
         user.is_email_verified = True
         user.save(update_fields=["is_email_verified", "updated_at"])
+        queue_welcome_email(user)
         return user
 
 
@@ -104,7 +106,8 @@ class ResendOtpSerializer(serializers.Serializer):
     def save(self, **kwargs: Any) -> None:
         user = self.validated_data["user"]
         if user is not None:
-            send_otp_email(user, create_otp(user.id))
+            create_otp(user.id)
+            queue_otp_email(user)
 
 
 class LoginSerializer(TokenObtainPairSerializer):
@@ -160,7 +163,14 @@ class MeSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ["id", "email", "language", "is_email_verified", "profile"]
+        fields = [
+            "id",
+            "email",
+            "language",
+            "email_notifications",
+            "is_email_verified",
+            "profile",
+        ]
         read_only_fields = fields
 
 
@@ -170,12 +180,19 @@ class MeUpdateSerializer(serializers.Serializer):
     bio = serializers.CharField(required=False, allow_blank=True)
     timezone = serializers.CharField(required=False, max_length=64)
     language = serializers.ChoiceField(choices=LANGUAGES, required=False)
+    email_notifications = serializers.BooleanField(required=False)
 
     @transaction.atomic
     def update(self, instance: User, validated_data: dict[str, Any]) -> User:
-        if "language" in validated_data:
-            instance.language = validated_data.pop("language")
-            instance.save(update_fields=["language", "updated_at"])
+        user_fields = [
+            field
+            for field in ("language", "email_notifications")
+            if field in validated_data
+        ]
+        for field in user_fields:
+            setattr(instance, field, validated_data.pop(field))
+        if user_fields:
+            instance.save(update_fields=[*user_fields, "updated_at"])
         profile, _created = Profile.objects.get_or_create(user=instance)
         for field, value in validated_data.items():
             setattr(profile, field, value)
