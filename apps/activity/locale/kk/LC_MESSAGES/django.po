@@ -1,0 +1,146 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Task created"
+msgstr "Тапсырма құрылды"
+
+msgid "Task updated"
+msgstr "Тапсырма жаңартылды"
+
+msgid "Task status changed"
+msgstr "Тапсырма күйі өзгерді"
+
+msgid "Task assigned"
+msgstr "Тапсырма тағайындалды"
+
+msgid "Task deleted"
+msgstr "Тапсырма жойылды"
+
+msgid "Comment added"
+msgstr "Пікір қосылды"
+
+msgid "Sprint started"
+msgstr "Спринт басталды"
+
+msgid "Sprint closed"
+msgstr "Спринт жабылды"
+
+msgid "Task added to sprint"
+msgstr "Тапсырма спринтке қосылды"
+
+msgid "Task removed from sprint"
+msgstr "Тапсырма спринттен алынды"
+
+msgid "Member added"
+msgstr "Қатысушы қосылды"
+
+msgid "Task due soon"
+msgstr "Тапсырма мерзімі жақын"
+
+msgid "Task overdue"
+msgstr "Тапсырма мерзімі өтті"
+
+msgid "Sprint ending"
+msgstr "Спринт аяқталуға жақын"
+
+msgid "activity log"
+msgstr "белсенділік жазбасы"
+
+msgid "activity logs"
+msgstr "белсенділік журналы"
+
+msgid "notification"
+msgstr "хабарландыру"
+
+msgid "notifications"
+msgstr "хабарландырулар"
+
+msgid "This notification belongs to another user."
+msgstr "Бұл хабарландыру басқа пайдаланушыға тиесілі."
+
+msgid "Someone"
+msgstr "Біреу"
+
+#, python-format
+msgid "%(actor)s created %(task)s"
+msgstr "%(actor)s %(task)s тапсырмасын құрды"
+
+#, python-format
+msgid "%(actor)s updated %(task)s"
+msgstr "%(actor)s %(task)s тапсырмасын жаңартты"
+
+#, python-format
+msgid "%(actor)s moved %(task)s from %(old)s to %(new)s"
+msgstr ""
+"%(actor)s %(task)s тапсырмасын «%(old)s» күйінен «%(new)s» күйіне ауыстырды"
+
+#, python-format
+msgid "%(actor)s changed the assignee of %(task)s"
+msgstr "%(actor)s %(task)s тапсырмасының орындаушысын ауыстырды"
+
+#, python-format
+msgid "%(actor)s deleted %(task)s"
+msgstr "%(actor)s %(task)s тапсырмасын жойды"
+
+#, python-format
+msgid "%(actor)s commented on %(task)s"
+msgstr "%(actor)s %(task)s тапсырмасына пікір қалдырды"
+
+#, python-format
+msgid "%(actor)s started sprint %(sprint)s"
+msgstr "%(actor)s %(sprint)s спринтін бастады"
+
+#, python-format
+msgid "%(actor)s closed sprint %(sprint)s"
+msgstr "%(actor)s %(sprint)s спринтін жапты"
+
+#, python-format
+msgid "%(actor)s added %(task)s to sprint %(sprint)s"
+msgstr "%(actor)s %(task)s тапсырмасын %(sprint)s спринтіне қосты"
+
+#, python-format
+msgid "%(actor)s removed %(task)s from sprint %(sprint)s"
+msgstr "%(actor)s %(task)s тапсырмасын %(sprint)s спринтінен алып тастады"
+
+#, python-format
+msgid "%(actor)s added %(member)s to the project"
+msgstr "%(actor)s %(member)s қатысушысын жобаға қосты"
+
+#, python-format
+msgid "%(task)s is due tomorrow"
+msgstr "%(task)s тапсырмасының мерзімі — ертең"
+
+#, python-format
+msgid "%(task)s is overdue"
+msgstr "%(task)s тапсырмасының мерзімі өтті"
+
+#, python-format
+msgid "Sprint %(sprint)s ends tomorrow"
+msgstr "%(sprint)s спринті ертең аяқталады"
+
+#, python-format
+msgid ""
+"%(text)s\n"
+"\n"
+"Project: %(project)s"
+msgstr ""
+"%(text)s\n"
+"\n"
+"Жоба: %(project)s"

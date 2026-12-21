@@ -1,0 +1,145 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Task created"
+msgstr "Задача создана"
+
+msgid "Task updated"
+msgstr "Задача обновлена"
+
+msgid "Task status changed"
+msgstr "Статус задачи изменён"
+
+msgid "Task assigned"
+msgstr "Задача назначена"
+
+msgid "Task deleted"
+msgstr "Задача удалена"
+
+msgid "Comment added"
+msgstr "Комментарий добавлен"
+
+msgid "Sprint started"
+msgstr "Спринт запущен"
+
+msgid "Sprint closed"
+msgstr "Спринт закрыт"
+
+msgid "Task added to sprint"
+msgstr "Задача добавлена в спринт"
+
+msgid "Task removed from sprint"
+msgstr "Задача убрана из спринта"
+
+msgid "Member added"
+msgstr "Участник добавлен"
+
+msgid "Task due soon"
+msgstr "Скоро срок задачи"
+
+msgid "Task overdue"
+msgstr "Задача просрочена"
+
+msgid "Sprint ending"
+msgstr "Спринт заканчивается"
+
+msgid "activity log"
+msgstr "запись активности"
+
+msgid "activity logs"
+msgstr "журнал активности"
+
+msgid "notification"
+msgstr "уведомление"
+
+msgid "notifications"
+msgstr "уведомления"
+
+msgid "This notification belongs to another user."
+msgstr "Это уведомление принадлежит другому пользователю."
+
+msgid "Someone"
+msgstr "Кто-то"
+
+#, python-format
+msgid "%(actor)s created %(task)s"
+msgstr "%(actor)s создал(а) задачу %(task)s"
+
+#, python-format
+msgid "%(actor)s updated %(task)s"
+msgstr "%(actor)s обновил(а) задачу %(task)s"
+
+#, python-format
+msgid "%(actor)s moved %(task)s from %(old)s to %(new)s"
+msgstr "%(actor)s перевёл(а) задачу %(task)s из «%(old)s» в «%(new)s»"
+
+#, python-format
+msgid "%(actor)s changed the assignee of %(task)s"
+msgstr "%(actor)s сменил(а) исполнителя задачи %(task)s"
+
+#, python-format
+msgid "%(actor)s deleted %(task)s"
+msgstr "%(actor)s удалил(а) задачу %(task)s"
+
+#, python-format
+msgid "%(actor)s commented on %(task)s"
+msgstr "%(actor)s прокомментировал(а) задачу %(task)s"
+
+#, python-format
+msgid "%(actor)s started sprint %(sprint)s"
+msgstr "%(actor)s запустил(а) спринт %(sprint)s"
+
+#, python-format
+msgid "%(actor)s closed sprint %(sprint)s"
+msgstr "%(actor)s закрыл(а) спринт %(sprint)s"
+
+#, python-format
+msgid "%(actor)s added %(task)s to sprint %(sprint)s"
+msgstr "%(actor)s добавил(а) задачу %(task)s в спринт %(sprint)s"
+
+#, python-format
+msgid "%(actor)s removed %(task)s from sprint %(sprint)s"
+msgstr "%(actor)s убрал(а) задачу %(task)s из спринта %(sprint)s"
+
+#, python-format
+msgid "%(actor)s added %(member)s to the project"
+msgstr "%(actor)s добавил(а) %(member)s в проект"
+
+#, python-format
+msgid "%(task)s is due tomorrow"
+msgstr "Срок задачи %(task)s — завтра"
+
+#, python-format
+msgid "%(task)s is overdue"
+msgstr "Задача %(task)s просрочена"
+
+#, python-format
+msgid "Sprint %(sprint)s ends tomorrow"
+msgstr "Спринт %(sprint)s заканчивается завтра"
+
+#, python-format
+msgid ""
+"%(text)s\n"
+"\n"
+"Project: %(project)s"
+msgstr ""
+"%(text)s\n"
+"\n"
+"Проект: %(project)s"
