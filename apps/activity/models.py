@@ -17,6 +17,9 @@ class Verb(models.TextChoices):
     SPRINT_TASK_ADDED = "sprint.task_added", _("Task added to sprint")
     SPRINT_TASK_REMOVED = "sprint.task_removed", _("Task removed from sprint")
     MEMBER_ADDED = "member.added", _("Member added")
+    TASK_DUE_SOON = "task.due_soon", _("Task due soon")
+    TASK_OVERDUE = "task.overdue", _("Task overdue")
+    SPRINT_ENDING = "sprint.ending", _("Sprint ending")
 
 
 class ActivityLog(AbstractBaseModel):
