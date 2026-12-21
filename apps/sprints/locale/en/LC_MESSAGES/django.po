@@ -1,0 +1,119 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Planned"
+msgstr "Planned"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "Closed"
+msgstr "Closed"
+
+msgid "name"
+msgstr "name"
+
+msgid "goal"
+msgstr "goal"
+
+msgid "start date"
+msgstr "start date"
+
+msgid "end date"
+msgstr "end date"
+
+msgid "sprint"
+msgstr "sprint"
+
+msgid "sprints"
+msgstr "sprints"
+
+msgid "sprint task"
+msgstr "sprint task"
+
+msgid "sprint tasks"
+msgstr "sprint tasks"
+
+msgid "You are not a member of this project."
+msgstr "You are not a member of this project."
+
+msgid "Only managers and the owner can manage sprints."
+msgstr "Only managers and the owner can manage sprints."
+
+msgid "End date cannot be before the start date."
+msgstr "End date cannot be before the start date."
+
+msgid "Name cannot be blank."
+msgstr "Name cannot be blank."
+
+msgid "A sprint with this name exists."
+msgstr "A sprint with this name exists."
+
+msgid "The project is archived."
+msgstr "The project is archived."
+
+msgid "A closed sprint cannot be changed."
+msgstr "A closed sprint cannot be changed."
+
+msgid "Tasks cannot be added to a closed sprint."
+msgstr "Tasks cannot be added to a closed sprint."
+
+msgid "Some tasks do not belong to this project."
+msgstr "Some tasks do not belong to this project."
+
+#, python-format
+msgid "Tasks already in another open sprint: %(ids)s"
+msgstr "Tasks already in another open sprint: %(ids)s"
+
+msgid "Only a planned sprint can be started."
+msgstr "Only a planned sprint can be started."
+
+msgid "The project already has an active sprint."
+msgstr "The project already has an active sprint."
+
+msgid "Add tasks before starting the sprint."
+msgstr "Add tasks before starting the sprint."
+
+msgid "Only an active sprint can be closed."
+msgstr "Only an active sprint can be closed."
+
+msgid "Choose a planned sprint of this project."
+msgstr "Choose a planned sprint of this project."
+
+msgid "Only a planned sprint can be deleted."
+msgstr "Only a planned sprint can be deleted."
+
+msgid "Tasks cannot be removed from a closed sprint."
+msgstr "Tasks cannot be removed from a closed sprint."
+
+#, python-format
+msgid "Sprint report: %(sprint)s"
+msgstr "Sprint report: %(sprint)s"
+
+#, python-format
+msgid ""
+"Sprint %(sprint)s of project %(project)s is closed.\n"
+"Completed %(done)d of %(total)d tasks."
+msgstr ""
+"Sprint %(sprint)s of project %(project)s is closed.\n"
+"Completed %(done)d of %(total)d tasks."
+
+msgid "There is no active sprint."
+msgstr "There is no active sprint."

@@ -1,0 +1,140 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "To do"
+msgstr "To do"
+
+msgid "In progress"
+msgstr "In progress"
+
+msgid "Review"
+msgstr "Review"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Low"
+msgstr "Low"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "High"
+msgstr "High"
+
+msgid "Critical"
+msgstr "Critical"
+
+msgid "name"
+msgstr "name"
+
+msgid "color"
+msgstr "color"
+
+msgid "label"
+msgstr "label"
+
+msgid "labels"
+msgstr "labels"
+
+msgid "number"
+msgstr "number"
+
+msgid "title"
+msgstr "title"
+
+msgid "description"
+msgstr "description"
+
+msgid "task"
+msgstr "task"
+
+msgid "tasks"
+msgstr "tasks"
+
+msgid "body"
+msgstr "body"
+
+msgid "comment"
+msgstr "comment"
+
+msgid "comments"
+msgstr "comments"
+
+msgid "attachment"
+msgstr "attachment"
+
+msgid "attachments"
+msgstr "attachments"
+
+msgid "You are not a member of this project."
+msgstr "You are not a member of this project."
+
+msgid "Only managers and the owner can do this."
+msgstr "Only managers and the owner can do this."
+
+msgid "Only the reporter, the assignee or a manager can change this task."
+msgstr "Only the reporter, the assignee or a manager can change this task."
+
+msgid "Only the reporter or a manager can delete this task."
+msgstr "Only the reporter or a manager can delete this task."
+
+msgid "Only the author can do this."
+msgstr "Only the author can do this."
+
+msgid "Only the author or a manager can do this."
+msgstr "Only the author or a manager can do this."
+
+msgid "Assignee must be a member of the project."
+msgstr "Assignee must be a member of the project."
+
+msgid "Some labels do not belong to this project."
+msgstr "Some labels do not belong to this project."
+
+msgid "The project is archived."
+msgstr "The project is archived."
+
+msgid "Use a user id, 'me' or 'none'."
+msgstr "Use a user id, 'me' or 'none'."
+
+msgid "Title cannot be blank."
+msgstr "Title cannot be blank."
+
+msgid "Due date cannot be in the past."
+msgstr "Due date cannot be in the past."
+
+#, python-format
+msgid "Cannot move a task from %(old)s to %(new)s."
+msgstr "Cannot move a task from %(old)s to %(new)s."
+
+msgid "Comment cannot be blank."
+msgstr "Comment cannot be blank."
+
+msgid "File is larger than 5 MB."
+msgstr "File is larger than 5 MB."
+
+msgid "This file type is not allowed."
+msgstr "This file type is not allowed."
+
+msgid "Name cannot be blank."
+msgstr "Name cannot be blank."
+
+msgid "This label already exists."
+msgstr "This label already exists."

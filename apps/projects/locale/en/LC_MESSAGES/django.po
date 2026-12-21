@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Owner"
+msgstr "Owner"
+
+msgid "Manager"
+msgstr "Manager"
+
+msgid "Member"
+msgstr "Member"
+
+msgid "name"
+msgstr "name"
+
+msgid "key"
+msgstr "key"
+
+msgid "description"
+msgstr "description"
+
+msgid "project"
+msgstr "project"
+
+msgid "projects"
+msgstr "projects"
+
+msgid "project member"
+msgstr "project member"
+
+msgid "project members"
+msgstr "project members"
+
+msgid "You do not have permission for this project."
+msgstr "You do not have permission for this project."
+
+msgid "Only managers and the owner can do this."
+msgstr "Only managers and the owner can do this."
+
+msgid "Only the project owner can do this."
+msgstr "Only the project owner can do this."
+
+msgid "Name cannot be blank."
+msgstr "Name cannot be blank."
+
+msgid "You already have a project with this name."
+msgstr "You already have a project with this name."
+
+msgid "Key must have 2-10 letters or digits."
+msgstr "Key must have 2-10 letters or digits."
+
+msgid "This key is already used."
+msgstr "This key is already used."
+
+msgid "The owner already has a project with this name."
+msgstr "The owner already has a project with this name."
+
+msgid "User with this email was not found."
+msgstr "User with this email was not found."
+
+msgid "User is already a member."
+msgstr "User is already a member."
+
+msgid "Only the owner can add managers."
+msgstr "Only the owner can add managers."
+
+msgid "The owner role cannot be changed."
+msgstr "The owner role cannot be changed."
+
+msgid "User is not a member of this project."
+msgstr "User is not a member of this project."
+
+msgid "This user is already the owner."
+msgstr "This user is already the owner."
+
+msgid "The export will be sent to your email."
+msgstr "The export will be sent to your email."
+
+#, python-format
+msgid "Tasks export: %(project)s"
+msgstr "Tasks export: %(project)s"
+
+#, python-format
+msgid "The CSV file with all tasks of %(project)s is attached."
+msgstr "The CSV file with all tasks of %(project)s is attached."
+
+#, python-format
+msgid ""
+"%(project)s: %(created)d new, %(done)d done, %(open)d open, %(overdue)d "
+"overdue"
+msgstr ""
+"%(project)s: %(created)d new, %(done)d done, %(open)d open, %(overdue)d "
+"overdue"
+
+msgid "Your weekly Taskora digest"
+msgstr "Your weekly Taskora digest"
+
+msgid "Summary for the last 7 days:"
+msgstr "Summary for the last 7 days:"
+
+msgid "The owner cannot be removed."
+msgstr "The owner cannot be removed."
+
+msgid "You cannot remove this member."
+msgstr "You cannot remove this member."

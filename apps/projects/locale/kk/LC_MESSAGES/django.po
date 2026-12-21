@@ -1,0 +1,123 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: kk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Owner"
+msgstr "Иесі"
+
+msgid "Manager"
+msgstr "Менеджер"
+
+msgid "Member"
+msgstr "Қатысушы"
+
+msgid "name"
+msgstr "атауы"
+
+msgid "key"
+msgstr "кілті"
+
+msgid "description"
+msgstr "сипаттамасы"
+
+msgid "project"
+msgstr "жоба"
+
+msgid "projects"
+msgstr "жобалар"
+
+msgid "project member"
+msgstr "жоба қатысушысы"
+
+msgid "project members"
+msgstr "жоба қатысушылары"
+
+msgid "You do not have permission for this project."
+msgstr "Бұл жобаға рұқсатыңыз жоқ."
+
+msgid "Only managers and the owner can do this."
+msgstr "Мұны тек менеджерлер мен иесі жасай алады."
+
+msgid "Only the project owner can do this."
+msgstr "Мұны тек жоба иесі жасай алады."
+
+msgid "Name cannot be blank."
+msgstr "Атауы бос болмауы керек."
+
+msgid "You already have a project with this name."
+msgstr "Сізде мұндай атаулы жоба бар."
+
+msgid "Key must have 2-10 letters or digits."
+msgstr "Кілт 2–10 әріп немесе саннан тұруы керек."
+
+msgid "This key is already used."
+msgstr "Бұл кілт бос емес."
+
+msgid "The owner already has a project with this name."
+msgstr "Иесінде мұндай атаулы жоба бар."
+
+msgid "User with this email was not found."
+msgstr "Мұндай поштасы бар пайдаланушы табылмады."
+
+msgid "User is already a member."
+msgstr "Пайдаланушы жобада бар."
+
+msgid "Only the owner can add managers."
+msgstr "Менеджерді тек иесі қоса алады."
+
+msgid "The owner role cannot be changed."
+msgstr "Иесінің рөлін өзгертуге болмайды."
+
+msgid "User is not a member of this project."
+msgstr "Пайдаланушы бұл жобаның қатысушысы емес."
+
+msgid "This user is already the owner."
+msgstr "Бұл пайдаланушы қазірдің өзінде иесі."
+
+msgid "The export will be sent to your email."
+msgstr "Экспорт поштаңызға жіберіледі."
+
+#, python-format
+msgid "Tasks export: %(project)s"
+msgstr "Тапсырмалар экспорты: %(project)s"
+
+#, python-format
+msgid "The CSV file with all tasks of %(project)s is attached."
+msgstr ""
+"%(project)s жобасының барлық тапсырмалары бар CSV файлы қоса берілген."
+
+#, python-format
+msgid ""
+"%(project)s: %(created)d new, %(done)d done, %(open)d open, %(overdue)d "
+"overdue"
+msgstr ""
+"%(project)s: жаңа %(created)d, аяқталған %(done)d, ашық %(open)d, мерзімі "
+"өткен %(overdue)d"
+
+msgid "Your weekly Taskora digest"
+msgstr "Taskora апталық шолуы"
+
+msgid "Summary for the last 7 days:"
+msgstr "Соңғы 7 күннің қорытындысы:"
+
+msgid "The owner cannot be removed."
+msgstr "Иесін жоюға болмайды."
+
+msgid "You cannot remove this member."
+msgstr "Бұл қатысушыны жоя алмайсыз."

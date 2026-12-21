@@ -1,0 +1,140 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "To do"
+msgstr "К выполнению"
+
+msgid "In progress"
+msgstr "В работе"
+
+msgid "Review"
+msgstr "На проверке"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Low"
+msgstr "Низкий"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "High"
+msgstr "Высокий"
+
+msgid "Critical"
+msgstr "Критический"
+
+msgid "name"
+msgstr "название"
+
+msgid "color"
+msgstr "цвет"
+
+msgid "label"
+msgstr "метка"
+
+msgid "labels"
+msgstr "метки"
+
+msgid "number"
+msgstr "номер"
+
+msgid "title"
+msgstr "заголовок"
+
+msgid "description"
+msgstr "описание"
+
+msgid "task"
+msgstr "задача"
+
+msgid "tasks"
+msgstr "задачи"
+
+msgid "body"
+msgstr "текст"
+
+msgid "comment"
+msgstr "комментарий"
+
+msgid "comments"
+msgstr "комментарии"
+
+msgid "attachment"
+msgstr "вложение"
+
+msgid "attachments"
+msgstr "вложения"
+
+msgid "You are not a member of this project."
+msgstr "Вы не состоите в этом проекте."
+
+msgid "Only managers and the owner can do this."
+msgstr "Это могут делать только менеджеры и владелец."
+
+msgid "Only the reporter, the assignee or a manager can change this task."
+msgstr "Изменять задачу могут только автор, исполнитель или менеджер."
+
+msgid "Only the reporter or a manager can delete this task."
+msgstr "Удалять задачу могут только автор или менеджер."
+
+msgid "Only the author can do this."
+msgstr "Это может делать только автор."
+
+msgid "Only the author or a manager can do this."
+msgstr "Это могут делать только автор или менеджер."
+
+msgid "Assignee must be a member of the project."
+msgstr "Исполнитель должен быть участником проекта."
+
+msgid "Some labels do not belong to this project."
+msgstr "Некоторые метки не принадлежат этому проекту."
+
+msgid "The project is archived."
+msgstr "Проект в архиве."
+
+msgid "Use a user id, 'me' or 'none'."
+msgstr "Укажите id пользователя, 'me' или 'none'."
+
+msgid "Title cannot be blank."
+msgstr "Заголовок не может быть пустым."
+
+msgid "Due date cannot be in the past."
+msgstr "Срок не может быть в прошлом."
+
+#, python-format
+msgid "Cannot move a task from %(old)s to %(new)s."
+msgstr "Нельзя перевести задачу из статуса %(old)s в %(new)s."
+
+msgid "Comment cannot be blank."
+msgstr "Комментарий не может быть пустым."
+
+msgid "File is larger than 5 MB."
+msgstr "Файл больше 5 МБ."
+
+msgid "This file type is not allowed."
+msgstr "Этот тип файла не разрешён."
+
+msgid "Name cannot be blank."
+msgstr "Название не может быть пустым."
+
+msgid "This label already exists."
+msgstr "Такая метка уже существует."
