@@ -13,6 +13,7 @@ urlpatterns = [
         views.MemberDetailView.as_view(),
         name="member-detail",
     ),
+    path("<int:pk>/export/", views.ProjectExportView.as_view(), name="export"),
     path(
         "<int:pk>/transfer-ownership/",
         views.TransferOwnershipView.as_view(),

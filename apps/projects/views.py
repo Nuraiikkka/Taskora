@@ -25,6 +25,7 @@ from apps.projects.serializers import (
     MemberRoleSerializer,
     ProjectCreateSerializer,
     ProjectDetailSerializer,
+    ProjectExportSerializer,
     ProjectFilterSerializer,
     ProjectListSerializer,
     ProjectUpdateSerializer,
@@ -164,3 +165,17 @@ class TransferOwnershipView(ProjectObjectMixin, APIView):
         transfer_ownership(project, serializer.validated_data["member"])
         project = visible_projects(request.user).get(pk=pk)
         return Response(ProjectDetailSerializer(project).data)
+
+
+class ProjectExportView(ProjectObjectMixin, APIView):
+    permission_by_method = {"POST": IsProjectManager}
+
+    @rate_limit("project_export")
+    def post(self, request: Request, pk: int) -> Response:
+        project = self.get_project(pk)
+        serializer = ProjectExportSerializer(
+            data={}, context={"request": request, "project": project}
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_202_ACCEPTED)
