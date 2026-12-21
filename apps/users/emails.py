@@ -1,18 +1,27 @@
-from django.conf import settings
-from django.core.mail import send_mail
 from django.utils import translation
 from django.utils.translation import gettext as _
 
+from apps.core.tasks import send_email_task
+from apps.core.utils import enqueue_after_commit
 from apps.users.models import User
+from apps.users.tasks import send_otp_email_task
+
+WELCOME_DELAY_SECONDS = 30
 
 
-def send_otp_email(user: User, code: str) -> None:
+def queue_otp_email(user: User) -> None:
+    """The code itself stays in Redis; the task reads it from there."""
+    enqueue_after_commit(send_otp_email_task, user.id)
+
+
+def queue_welcome_email(user: User) -> None:
     with translation.override(user.language):
-        subject = _("Your Taskora confirmation code")
-        message = _(
-            "Your confirmation code is %(code)s. It expires in %(minutes)d minutes."
-        ) % {
-            "code": code,
-            "minutes": settings.OTP_TTL_SECONDS // 60,
-        }
-    send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [user.email])
+        subject = _("Welcome to Taskora")
+        message = _("Your email is confirmed. You can now create projects and tasks.")
+    enqueue_after_commit(
+        send_email_task,
+        subject,
+        message,
+        [user.email],
+        countdown=WELCOME_DELAY_SECONDS,
+    )
