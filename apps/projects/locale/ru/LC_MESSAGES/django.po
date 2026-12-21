@@ -1,0 +1,122 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Manager"
+msgstr "Менеджер"
+
+msgid "Member"
+msgstr "Участник"
+
+msgid "name"
+msgstr "название"
+
+msgid "key"
+msgstr "ключ"
+
+msgid "description"
+msgstr "описание"
+
+msgid "project"
+msgstr "проект"
+
+msgid "projects"
+msgstr "проекты"
+
+msgid "project member"
+msgstr "участник проекта"
+
+msgid "project members"
+msgstr "участники проекта"
+
+msgid "You do not have permission for this project."
+msgstr "У вас нет доступа к этому проекту."
+
+msgid "Only managers and the owner can do this."
+msgstr "Это могут делать только менеджеры и владелец."
+
+msgid "Only the project owner can do this."
+msgstr "Это может делать только владелец проекта."
+
+msgid "Name cannot be blank."
+msgstr "Название не может быть пустым."
+
+msgid "You already have a project with this name."
+msgstr "У вас уже есть проект с таким названием."
+
+msgid "Key must have 2-10 letters or digits."
+msgstr "Ключ должен состоять из 2–10 букв или цифр."
+
+msgid "This key is already used."
+msgstr "Этот ключ уже занят."
+
+msgid "The owner already has a project with this name."
+msgstr "У владельца уже есть проект с таким названием."
+
+msgid "User with this email was not found."
+msgstr "Пользователь с такой почтой не найден."
+
+msgid "User is already a member."
+msgstr "Пользователь уже состоит в проекте."
+
+msgid "Only the owner can add managers."
+msgstr "Только владелец может назначать менеджеров."
+
+msgid "The owner role cannot be changed."
+msgstr "Роль владельца нельзя изменить."
+
+msgid "User is not a member of this project."
+msgstr "Пользователь не состоит в этом проекте."
+
+msgid "This user is already the owner."
+msgstr "Этот пользователь уже владелец."
+
+msgid "The export will be sent to your email."
+msgstr "Экспорт будет отправлен на вашу почту."
+
+#, python-format
+msgid "Tasks export: %(project)s"
+msgstr "Экспорт задач: %(project)s"
+
+#, python-format
+msgid "The CSV file with all tasks of %(project)s is attached."
+msgstr "CSV-файл со всеми задачами проекта %(project)s во вложении."
+
+#, python-format
+msgid ""
+"%(project)s: %(created)d new, %(done)d done, %(open)d open, %(overdue)d "
+"overdue"
+msgstr ""
+"%(project)s: новых %(created)d, завершено %(done)d, открыто %(open)d, "
+"просрочено %(overdue)d"
+
+msgid "Your weekly Taskora digest"
+msgstr "Ваша еженедельная сводка Taskora"
+
+msgid "Summary for the last 7 days:"
+msgstr "Итоги за последние 7 дней:"
+
+msgid "The owner cannot be removed."
+msgstr "Владельца нельзя удалить."
+
+msgid "You cannot remove this member."
+msgstr "Вы не можете удалить этого участника."

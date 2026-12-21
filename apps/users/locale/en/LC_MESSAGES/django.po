@@ -1,0 +1,78 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Welcome to Taskora"
+msgstr "Welcome to Taskora"
+
+msgid "Your email is confirmed. You can now create projects and tasks."
+msgstr "Your email is confirmed. You can now create projects and tasks."
+
+msgid "email"
+msgstr "email"
+
+msgid "user"
+msgstr "user"
+
+msgid "users"
+msgstr "users"
+
+msgid "first name"
+msgstr "first name"
+
+msgid "last name"
+msgstr "last name"
+
+msgid "bio"
+msgstr "bio"
+
+msgid "profile"
+msgstr "profile"
+
+msgid "profiles"
+msgstr "profiles"
+
+msgid "Email is not verified."
+msgstr "Email is not verified."
+
+msgid "User with this email already exists."
+msgstr "User with this email already exists."
+
+msgid "Passwords do not match."
+msgstr "Passwords do not match."
+
+msgid "Invalid or expired code."
+msgstr "Invalid or expired code."
+
+msgid "Please wait before requesting a new code."
+msgstr "Please wait before requesting a new code."
+
+msgid "Token is blacklisted."
+msgstr "Token is blacklisted."
+
+msgid "Old password is incorrect."
+msgstr "Old password is incorrect."
+
+msgid "Your Taskora confirmation code"
+msgstr "Your Taskora confirmation code"
+
+#, python-format
+msgid "Your confirmation code is %(code)s. It expires in %(minutes)d minutes."
+msgstr ""
+"Your confirmation code is %(code)s. It expires in %(minutes)d minutes."
