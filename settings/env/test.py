@@ -19,3 +19,7 @@ MEDIA_ROOT = tempfile.mkdtemp(prefix="taskora-test-media-")
 
 RATE_LIMITS = {scope: (10**6, 60) for scope in RATE_LIMITS}  # noqa: F405
 LOCK_WAIT_SECONDS = 0.2
+
+CELERY_TASK_ALWAYS_EAGER = True
+CELERY_TASK_EAGER_PROPAGATES = True
+TASKS_AFTER_COMMIT = False
