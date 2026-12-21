@@ -11,6 +11,7 @@ from apps.activity.models import Verb
 from apps.activity.services import log_activity
 from apps.core.decorators import rate_limit
 from apps.core.mixins import FilterSerializerMixin
+from apps.core.utils import enqueue_after_commit
 from apps.projects.mixins import ProjectObjectMixin
 from apps.projects.permissions import IsProjectManager, IsProjectMember
 from apps.tasks.cache import get_board, set_board
@@ -51,6 +52,7 @@ from apps.tasks.services import (
     visible_labels,
     visible_tasks,
 )
+from apps.tasks.tasks import delete_attachment_file
 from apps.users.permissions import IsEmailVerified
 
 
@@ -239,8 +241,9 @@ class AttachmentDetailView(ScopedObjectMixin, APIView):
 
     def delete(self, request: Request, pk: int) -> Response:
         attachment = self.get_scoped_object(visible_attachments(request.user), pk=pk)
-        attachment.file.delete(save=False)
+        storage_name = attachment.file.name
         attachment.delete()
+        enqueue_after_commit(delete_attachment_file, storage_name)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
